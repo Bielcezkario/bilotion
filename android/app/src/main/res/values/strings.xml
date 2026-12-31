@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Bilotion</string>
+    <string name="title_activity_main">Bilotion</string>
+    <string name="package_name">com.bilotion.app</string>
+    <string name="custom_url_scheme">com.bilotion.app</string>
+</resources>

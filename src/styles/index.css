@@ -1,0 +1,227 @@
+@import "tailwindcss";
+
+/*
+  Bilotion Neomorphism tokens (Cloud / Obsidian)
+  Contrast verified with antislop-human/contrast-check.py:
+  - Light: #2D3748 on #E0E5EC = 9.47:1 (PASS)
+  - Light: #475569 on #E0E5EC = 5.99:1 (PASS; replaced PRD #64748B which failed at 3.76:1)
+  - Light: #4F46E5 on #E0E5EC = 4.97:1 (PASS; replaced PRD #6366F1 which failed at 3.53:1)
+  - Dark:  #E2E8F0 on #212529 = 12.51:1 (PASS)
+  - Dark:  #94A3B8 on #212529 = 6.02:1 (PASS)
+  - Dark:  #818CF8 on #212529 = 5.17:1 (PASS)
+*/
+:root {
+  --bg: #E0E5EC;
+  --bg-elevated: #E6EBF1;
+  --bg-header: rgba(224, 229, 236, 0.82);
+  --shadow-light: rgba(255, 255, 255, 0.85);
+  --shadow-dark: rgba(163, 177, 198, 0.62);
+  --text-primary: #2D3748;
+  --text-secondary: #475569;
+  --accent: #4F46E5;
+  --accent-contrast: #FFFFFF;
+  --accent-soft: rgba(79, 70, 229, 0.12);
+  --danger: #B91C1C;
+  --danger-soft: rgba(185, 28, 28, 0.1);
+  --success: #047857;
+  --border-subtle: rgba(71, 85, 105, 0.16);
+  --focus-ring: #4F46E5;
+
+  --neo-out: 8px 8px 16px var(--shadow-dark), -8px -8px 16px var(--shadow-light);
+  --neo-out-sm: 4px 4px 9px var(--shadow-dark), -4px -4px 9px var(--shadow-light);
+  --neo-in: inset 6px 6px 12px var(--shadow-dark), inset -6px -6px 12px var(--shadow-light);
+  --neo-in-sm: inset 3px 3px 6px var(--shadow-dark), inset -3px -3px 6px var(--shadow-light);
+  --shimmer-a: rgba(163, 177, 198, 0.22);
+  --shimmer-b: rgba(255, 255, 255, 0.65);
+
+  --font-heading: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+:root[data-theme='dark'] {
+  --bg: #212529;
+  --bg-elevated: #262B30;
+  --bg-header: rgba(33, 37, 41, 0.82);
+  --shadow-light: rgba(44, 49, 55, 0.72);
+  --shadow-dark: rgba(21, 24, 28, 0.85);
+  --text-primary: #E2E8F0;
+  --text-secondary: #94A3B8;
+  --accent: #818CF8;
+  --accent-contrast: #111827;
+  --accent-soft: rgba(129, 140, 248, 0.16);
+  --danger: #FCA5A5;
+  --danger-soft: rgba(248, 113, 113, 0.16);
+  --success: #6EE7B7;
+  --border-subtle: rgba(148, 163, 184, 0.2);
+  --focus-ring: #818CF8;
+
+  --shimmer-a: rgba(21, 24, 28, 0.35);
+  --shimmer-b: rgba(65, 72, 80, 0.45);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text-primary);
+    min-height: 100dvh;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, .font-heading {
+    font-family: var(--font-heading);
+  }
+
+  code, pre, .font-mono, .tabular-nums {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  a[href],
+  button:not(:disabled),
+  summary,
+  select:not(:disabled),
+  label[for],
+  input[type='checkbox']:not(:disabled),
+  input[type='radio']:not(:disabled),
+  [role='button']:not([aria-disabled='true']),
+  [role='tab']:not([aria-disabled='true']),
+  [role='switch']:not([aria-disabled='true']) {
+    cursor: pointer;
+  }
+
+  :disabled,
+  [aria-disabled='true'] {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+/* Purpose-gated Neomorphism elevation helpers (R-12):
+   Used only on primary tactile surfaces, buttons, and inset inputs. */
+.neo-surface {
+  background-color: var(--bg);
+  box-shadow: var(--neo-out);
+  border-radius: 1.25rem;
+}
+
+.neo-surface-sm {
+  background-color: var(--bg);
+  box-shadow: var(--neo-out-sm);
+  border-radius: 0.9rem;
+}
+
+.neo-inset {
+  background-color: var(--bg);
+  box-shadow: var(--neo-in);
+  border-radius: 0.9rem;
+}
+
+.neo-inset-sm {
+  background-color: var(--bg);
+  box-shadow: var(--neo-in-sm);
+  border-radius: 0.75rem;
+}
+
+.neo-button {
+  background-color: var(--bg);
+  color: var(--text-primary);
+  box-shadow: var(--neo-out-sm);
+  border-radius: 0.85rem;
+  transition: box-shadow 150ms ease, transform 150ms ease, color 150ms ease;
+}
+
+.neo-button:hover:not(:disabled) {
+  color: var(--accent);
+}
+
+.neo-button:active:not(:disabled) {
+  box-shadow: var(--neo-in-sm);
+  transform: translateY(1px);
+}
+
+.neo-button-accent {
+  background-color: var(--accent);
+  color: var(--accent-contrast);
+  box-shadow: var(--neo-out-sm);
+  border-radius: 0.85rem;
+  transition: transform 150ms ease, filter 150ms ease, box-shadow 150ms ease;
+}
+
+.neo-button-accent:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.neo-button-accent:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: var(--neo-in-sm);
+}
+
+/* Glassmorphism dose cap (R-10): ONLY the sticky header uses backdrop blur */
+.neo-sticky-header {
+  background-color: var(--bg-header);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+/* Scroll Snap utilities */
+.snap-carousel {
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+}
+
+.snap-carousel > * {
+  scroll-snap-align: start;
+}
+
+.snap-presentation {
+  scroll-snap-type: y mandatory;
+}
+
+.snap-presentation > * {
+  scroll-snap-align: start;
+}
+
+/* Skeleton shimmer */
+@keyframes neo-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.neo-skeleton {
+  background: linear-gradient(90deg, var(--shimmer-a) 25%, var(--shimmer-b) 50%, var(--shimmer-a) 75%);
+  background-size: 200% 100%;
+  box-shadow: var(--neo-in-sm);
+  animation: neo-shimmer 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .neo-skeleton {
+    animation: none;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
